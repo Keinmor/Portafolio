@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
-  site: process.env.SITE_URL || 'https://portafolio.pages.dev',
+  site: process.env.SITE_URL || 'https://portafolio.keinermoran.workers.dev',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
