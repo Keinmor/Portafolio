@@ -90,7 +90,7 @@ export const site: SiteConfig = {
     role: 'Consultor técnico en infraestructura Odoo, Python y automatización',
     location: 'Caracas, Venezuela / Remoto',
     availability: 'Disponible para proyectos B2B y soporte técnico especializado',
-    siteUrl: 'https://portafolio.pages.dev',
+    siteUrl: 'https://portafolio.keinermoran.workers.dev',
   },
   seo: {
     title: 'Infraestructura Odoo, Python y Automatización B2B',
