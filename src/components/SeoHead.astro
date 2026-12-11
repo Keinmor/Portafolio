@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = site.seo.title,
+  description = site.seo.description,
+  ogType = 'website',
+  noindex = false,
+  structuredData,
+} = Astro.props;
+
+const baseUrl = Astro.site ?? new URL(site.identity.siteUrl);
+const canonicalUrl = new URL(Astro.url.pathname, baseUrl).toString();
+const ogImageUrl = new URL(site.seo.ogImagePath, baseUrl).toString();
+const fullTitle =
+  title === site.seo.title ? `${site.identity.shortBrand} — ${title}` : `${title} | ${site.identity.shortBrand}`;
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: site.identity.name,
+      jobTitle: site.identity.role,
+      url: baseUrl.toString(),
+      email: `mailto:${site.contact.email}`,
+      sameAs: [site.contact.githubUrl, site.contact.linkedinUrl],
+      knowsAbout: ['Odoo', 'Linux', 'Docker', 'Python', 'PostgreSQL', 'n8n'],
+    },
+    {
+      '@type': 'ProfessionalService',
+      name: `${site.identity.name} — ${site.seo.title}`,
+      description: site.hero.valueProposition,
+      url: baseUrl.toString(),
+      areaServed: 'Worldwide',
+      serviceType: site.services.items.map((item) => item.title),
+    },
+  ],
+};
+
+const jsonLdPayload = structuredData
+  ? Array.isArray(structuredData)
+    ? { '@context': 'https://schema.org', '@graph': structuredData }
+    : { '@context': 'https://schema.org', ...structuredData }
+  : defaultJsonLd;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="generator" content={Astro.generator} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="canonical" href={canonicalUrl} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" />
+
+<meta property="og:locale" content={site.seo.locale} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLdPayload)} />

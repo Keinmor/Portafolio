@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import type { ProjectEntry } from '../lib/projects';
+
+interface Props {
+  projects: ProjectEntry[];
+}
+
+const { projects } = Astro.props;
+const visibleProjects = projects.slice(0, 3);
+---
+
+<section id="proyectos" class="border-b border-border py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
+          {site.projects.eyebrow}
+        </p>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+          {site.projects.homeTitle}
+        </h2>
+        <p class="mt-3 max-w-[65ch] text-base leading-relaxed text-text">
+          {site.projects.homeIntro}
+        </p>
+      </div>
+
+      <a
+        href="/proyectos"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+      >
+        <span>Ver todos los casos</span>
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {visibleProjects.map((project) => (
+        <article class="flex flex-col rounded-lg border border-border bg-surface p-6">
+          <div class="flex items-center justify-between gap-2 font-mono text-xs text-text-muted">
+            <span>{project.data.odooVersion ?? 'Infraestructura / Python'}</span>
+            <time datetime={project.data.publishedAt.toISOString()}>
+              {project.data.publishedAt.toLocaleDateString('es-ES', {
+                year: 'numeric',
+                month: 'short',
+              })}
+            </time>
+          </div>
+
+          <h3 class="mt-3 text-lg font-bold text-primary">
+            <a
+              href={`/proyectos/${project.id}`}
+              class="transition-colors hover:text-accent"
+            >
+              {project.data.title}
+            </a>
+          </h3>
+
+          <p class="mt-2.5 text-sm leading-relaxed text-text">
+            {project.data.summary}
+          </p>
+
+          <ul class="mt-5 flex flex-wrap gap-1.5" aria-label={`Stack de ${project.data.title}`}>
+            {project.data.stack.slice(0, 4).map((item) => (
+              <li class="rounded border border-border bg-surface-muted px-2 py-0.5 font-mono text-xs text-primary">
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-auto pt-6">
+            <a
+              href={`/proyectos/${project.id}`}
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+            >
+              <span>Leer caso técnico</span>
+              <Icon name="arrow-right" class="h-4 w-4" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

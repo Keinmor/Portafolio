@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  hasProjects: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  ogType = 'website',
+  noindex = false,
+  hasProjects,
+  structuredData,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      ogType={ogType}
+      noindex={noindex}
+      structuredData={structuredData}
+    />
+  </head>
+  <body>
+    <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+    <Header hasProjects={hasProjects} />
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    <Footer hasProjects={hasProjects} />
+  </body>
+</html>
